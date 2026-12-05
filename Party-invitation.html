@@ -7,8 +7,9 @@
         <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎈</text></svg>">
     <style>/* background-color: rgba(183, 223, 250, 0.849); */
         body {
-            background-image: url("Blue-background.jpg");
-            background-attachment: fixed;
+           /* background-image: url("Blue-background.jpg");
+            background-attachment: fixed;*/
+
             text-align: center;
             min-height: 100dvh;
         }
@@ -70,17 +71,17 @@ form {
     gap: 9px;
     display: flex;
     flex-direction: column;
-    max-width: 340px;
+    max-width: 440px;
     width: 100%;
     margin: 0 auto;
     font-family: inherit;
 border: none;
 border-radius: 12px;
-padding: 11px;
+
 text-transform: uppercase;
 
 background-color: rgb(171, 214, 233);/*blanchedalmond*/
-padding: 10px 15px;
+padding: 24px 24px;
 }
 /*10px 15px*/
 /*25px 30px;*/
@@ -103,6 +104,8 @@ border-radius: 2px;
 
 }
 button {
+    font-size: 18px;
+padding: 14px 20px;
     color: #fffaf5;
     font-weight: bold;
     border-radius: 6px;
@@ -112,15 +115,18 @@ button {
 }
 select {
     margin-bottom: 16px auto;
-    padding: 8px 12px;
+    padding: 12px 14px;
     border-radius: 6px;
     font-family: inherit;
+    font-size: 16px;
        border: 1px solid black;
        cursor: pointer;
 }
 input {
+    padding: 12px 14px;
+        font-size: 16px;
     margin-bottom: 6px auto;
-    padding: 8px 12px;
+
     border-radius: 6px;
     font-family: inherit;
     border: 1px solid black;
@@ -188,11 +194,6 @@ font-size: clamp(24px, 8vw, 50px);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
     }
-@supports (-webkit-touch-callout: none) {
-  body {
-    background-image: none;
-  }
-
   body::before {
     content: "";
     position: fixed;
@@ -206,7 +207,6 @@ font-size: clamp(24px, 8vw, 50px);
     background-size: cover;
     background-position: center;
   }
-}
 #Soon-updates {
     color: #FFFFFF;
     font-weight: bold;
@@ -214,6 +214,13 @@ font-size: clamp(24px, 8vw, 50px);
     font-style: oblique;
     font-size: 40px;
 }
+form label {
+    font-size: 18px;
+    font-weight: bold;
+    color: #111111;
+    text-shadow: none;
+}
+
     </style>
     </head>
     <body>
