@@ -230,18 +230,34 @@ form label {
     color: #d4af37;
     text-shadow: none;
 }
-
+.lang-btn {
+    position: absolute;
+      top: 16px;
+      right: 16px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        background: rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(6px);
+        color: #ffffff;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        cursor: pointer;
+}
     </style>
     </head>
     <body>
+        <button id="lang-toggle" class="lang-btn">Español</button>
         <main class="invite-card">
-            <h1>CHEERS TO 18 YEARS, COME PARTY!</h1>
+            <h1 data-en="CHEERS TO 18 YEARS, COME PARTY!" data-es="¡CELEBRANDO MIS 18 AÑOS, VEN A FESTEJAR!">
+  CHEERS TO 18 YEARS, COME PARTY!
+</h1>
             <img src="Moon-Dress.jpg" alt="Birthday-girl-pic" class="Circle-pic">
             <h2>*Yaneli Perez*</h2>
             <hr class="hr-1">
             <time>
-            <h3>SATURDAY, JUNE 12, 2027</h3>
-            <p>DOORS OPEN AT 5PM, COME EAT!</p>
+            <h3 data-en="SATURDAY, JUNE 12, 2027" data-es="SÁBADO, 12 DE JUNIO DE 2027">SATURDAY, JUNE 12, 2027</h3>
+            <p data-en="DOORS OPEN AT 5PM, COME EAT!" data-es="¡RECEPCIÓN A LAS 5 PM, VEN A CENAR!">DOORS OPEN AT 5PM, COME EAT</p>
             </time>    
    <hr class="hr-thing">
     <div id="timer">
@@ -292,7 +308,7 @@ form label {
    </div>
       <hr class="hr-thing">
       <div class="Location-section">
-      <p id="LOCATION">Location</p>
+      <p id="LOCATION" data-en="Location" data-es="Ubicación">Location</p>
 <div id="address-VENUE">
             <address><a href="https://www.kenmorecommunity.club/">7304 NE 175th St, Kenmore, WA 98028</a></address> </div>
             <hr>
@@ -302,17 +318,35 @@ form label {
             <div class="RSVP">
 <form action="https://api.web3forms.com/submit" method="POST">
     <i>&#9993;</i>
-    <h4>RSVP BY MAY 1, 2027</h4>
-    <label for="attending">WILL YOU BE ATTENDING?</label>
-    <select id="attending" name="attending"><option value="yes">YES</option><option value="no">NO</option><option value="maybe?">MAYBE?</option></select>
-       <label for="guest-name">FULL NAME</label>
+    <h4 data-en="RSVP BY MAY 1, 2027" data-es="CONFIRMA TU ASISTENCIA ANTES DEL 1 DE MAYO DE 2027">BY MAY 1, 2027</h4>
+    <label for="attending" data-en="WILL YOU BE ATTENDING?" data-es="¿ASISTIRÁS AL EVENTO?">WILL YOU BE ATTENDING?</label>
+    <select id="attending" name="attending"><option value="yes" data-en="YES" data-es="SI">YES</option><option value="no">NO</option><option value="maybe?" data-en="MAYBE?" data-es="TAL VEZ">MAYBE?</option></select>
+       <label for="guest-name" data-en="FULL NAME" data-es="NOMBRE COMPLETO">FULL NAME</label>
       <input type="hidden" name="access_key" value="938ddafa-74a7-43f8-b5e9-bfb455732075">
     <input type="text" placeholder="EX:HERRERA FAMILY" id="guest-name" name="guest-name" required>
-    <button type="submit">Send RSVP</button>
+    <button type="submit" data-en="Send RSVP" data-es="Enviar Confirmación">Send RSVP</button>
 </form>
-<p class="host">HOSTED BY THE HERRERA FAMILY</p>
+<p class="host" data-en="HOSTED BY THE HERRERA FAMILY" data-es="ANFITRIONES: FAMILIA HERRERA">HOSTED BY THE HERRERA FAMILY</p>
 <footer>&copy;Isaac Jasso</footer>
             </div>
         </main>
+        <script>
+  const toggleBtn = document.getElementById('lang-toggle');
+  let currentLang = 'en';
+
+  toggleBtn.addEventListener('click', () => {
+    currentLang = currentLang === 'en' ? 'es' : 'en';
+    toggleBtn.textContent = currentLang === 'en' ? 'Español' : 'English';
+
+    document.querySelectorAll('[data-es]').forEach(el => {
+      el.textContent = el.dataset[currentLang];
+    });
+
+    document.querySelectorAll('[data-es-placeholder]').forEach(input => {
+      input.placeholder = input.dataset[currentLang + 'Placeholder'];
+    });
+  });
+</script>
+
     </body>
 </html>
